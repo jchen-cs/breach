@@ -43,3 +43,7 @@ docrun_backup.mat
 *.7z
 
 **/*.slxc
+
+**/.DS_Store
+**/*.mexmaci64
+**/*.mexa64
