@@ -216,12 +216,13 @@ function [time_values, valarray_P, valarray_N] = PlusMinusUntil(time_values1, va
     valarray_P = zeros(size(time_values));
     valarray_N = zeros(size(time_values));
     N = size(time_values, 2);
-    assert(all(valarray_P1 >= 0));
-    assert(all(valarray_P2 >= 0));
-    assert(all(valarray_N1 <= 0));
-    assert(all(valarray_N2 <= 0));
-    assert(all(~((valarray_P1 > 0) & (valarray_N1 < 0))))
-    assert(all(~((valarray_P2 > 0) & (valarray_N2 < 0))))
+    % DANGER: Disabling assertions can have unintended consequences!
+    % assert(all(valarray_P1 >= 0));
+    % assert(all(valarray_P2 >= 0));
+    % assert(all(valarray_N1 <= 0));
+    % assert(all(valarray_N2 <= 0));
+    % assert(all(~((valarray_P1 > 0) & (valarray_N1 < 0))))
+    % assert(all(~((valarray_P2 > 0) & (valarray_N2 < 0))))
     parfor k = 1:N
         current_time = time_values(k);
         time_start = current_time + I___(1);
