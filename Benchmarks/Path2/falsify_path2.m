@@ -44,8 +44,8 @@ phi = no_collide;
 
 %semantics = ["max", "add", "MARV", "constant", "TeLEx"];
 %semantics = ["max-breach", "const-breach", "plus-breach", "belta", "sum-min", "smoothrect"];
-%semantics = ["max-breach", "const-breach", "plus-breach", "telex", "belta", "sum-product", "sum-min", "max-product", "minonly", "smoothrect", "smooth1"];
-semantics = ["smooth2"];
+semantics = ["max-breach", "const-breach", "plus-breach", "telex", "belta", "sum-product", "sum-min", "max-product", "minonly", "smoothrect", "smooth1"];
+% semantics = ["belta"];
 results_iterations = nan(1, numel(semantics));
 results_time = nan(1, numel(semantics));
 for i=1:numel(semantics)
@@ -54,6 +54,7 @@ for i=1:numel(semantics)
     req = BreachRequirement(phi_test);
     falsify = FalsificationProblem(SysFalsify, req);
     falsify.max_obj_eval = 1000;
+    falsify.solver_options.num_corners = 0;
     falsify.solve();
     results_time(i) = falsify.time_spent;
     results_iterations(i) = falsify.nb_obj_eval;
@@ -62,11 +63,11 @@ diary off
 writematrix([["semantics" "time" "iterations"];[semantics' results_time' results_iterations']], sprintf('dubins2_%s.csv', filedatestring));
 
 % 
-cex = falsify.GetFalse();
-cex.PlotSignals({'v', 'omega'});
-position = cex.GetSignalValues({'x', 'y'})';
-plot(position(:,1), position(:,2));
-rectangle('Position', [3 3 3 3]);
+% cex = falsify.GetFalse();
+% cex.PlotSignals({'v', 'omega'});
+% position = cex.GetSignalValues({'x', 'y'})';
+% plot(position(:,1), position(:,2));
+% rectangle('Position', [3 3 3 3]);
 % fig = figure;
 % plot(cex.GetSignalValues({'X'})', cex.GetSignalValues({'Y'})')
 % axis equal

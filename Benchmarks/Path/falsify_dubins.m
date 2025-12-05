@@ -24,7 +24,8 @@ phi = STL_Formula('phi', 'alw(Dist2Target[t] > 0.01)');
 
 %semantics = ["max", "add", "MARV", "constant", "TeLEx"];
 %semantics = ["max-breach", "const-breach", "plus-breach", "belta", "sum-min", "smoothrect"];
-semantics = ["max-breach", "const-breach", "plus-breach", "telex", "belta", "sum-product", "sum-min", "max-product", "minonly", "smoothrect", "smooth1"];
+%semantics = ["max-breach", "const-breach", "plus-breach", "telex", "belta", "sum-product", "sum-min", "max-product", "minonly", "smoothrect", "smooth1"];
+semantics = ["belta"];
 results_iterations = nan(1, numel(semantics));
 results_time = nan(1, numel(semantics));
 for i=1:numel(semantics)

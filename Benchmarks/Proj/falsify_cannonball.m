@@ -24,10 +24,11 @@ phi = STL_Formula('phi', 'alw(((Y[t] < 0.5) and (Y[t] > 0)) => ((X[t] > 40.5) or
 
 %semantics = ["max", "add", "MARV", "constant", "TeLEx"];
 %semantics = ["max-breach", "const-breach", "plus-breach", "telex", "belta", "sum-product", "sum-min", "max-product", "minonly", "smoothrect", "smooth1"];
-semantics = ["smooth1"];
+semantics = ["belta"];
 results_iterations = nan(1, numel(semantics));
 results_time = nan(1, numel(semantics));
 for i=1:numel(semantics)
+    semantics(i)
     phi_test = set_semantics(phi, semantics(i));
     req = BreachRequirement(phi_test);
     falsify = FalsificationProblem(SysFalsify, req);
